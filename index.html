@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sriram | Full-Stack Developer & AI Architect</title>
+    <meta name="description"
+        content="Portfolio of Sriram — Full-Stack Developer & AI Architect with 500+ bots built. Building a Jarvis-like AI PC Assistant. Python, JavaScript, Node.js, React.">
+    <meta name="keywords"
+        content="Sriram, Discord Bot Developer, Python Developer, JavaScript, React, Node.js, Portfolio">
+    <meta name="author" content="Sriram">
+    <meta property="og:title" content="Sriram | Full-Stack Developer & AI Architect">
+    <meta property="og:description"
+        content="Full-Stack Developer & AI Architect with 500+ bots built. Building a Jarvis-like AI PC Assistant.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span class="logo-bracket">&lt;</span>
+                <span class="logo-text">Sriram</span>
+                <span class="logo-bracket">/&gt;</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+                <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+                <li><a href="#stats" class="nav-link" data-section="stats">Stats</a></li>
+                <li><a href="#connect" class="nav-link" data-section="connect">Connect</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <section class="hero" id="home">
+        <div class="hero-bg-effects">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+            <div class="hero-grid"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>Available for Projects</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="hero-greeting">Hello, I'm</span>
+                <span class="hero-name">
+                    <span class="name-letter" style="--i:0">S</span>
+                    <span class="name-letter" style="--i:1">r</span>
+                    <span class="name-letter" style="--i:2">i</span>
+                    <span class="name-letter" style="--i:3">r</span>
+                    <span class="name-letter" style="--i:4">a</span>
+                    <span class="name-letter" style="--i:5">m</span>
+                </span>
+            </h1>
+            <div class="hero-typewriter">
+                <span class="typewriter-prefix">I build</span>
+                <span class="typewriter-text" id="typewriterText"></span>
+                <span class="typewriter-cursor">|</span>
+            </div>
+            <p class="hero-description">
+                Full-Stack Developer & AI Architect building intelligent bots, premium digital
+                experiences, and a <strong>Jarvis-like AI PC Assistant</strong> for everyone.
+                <strong>500+ bots deployed</strong> and counting.
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    <span>View My Work</span>
+                </a>
+                <a href="#connect" class="btn btn-outline">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Get In Touch</span>
+                </a>
+            </div>
+            <div class="hero-stats-mini">
+                <div class="mini-stat">
+                    <span class="mini-stat-number" data-count="500">0</span>
+                    <span class="mini-stat-plus">+</span>
+                    <span class="mini-stat-label">Bots Built</span>
+                </div>
+                <div class="mini-stat-divider"></div>
+                <div class="mini-stat">
+                    <span class="mini-stat-number" data-count="6">0</span>
+                    <span class="mini-stat-plus">+</span>
+                    <span class="mini-stat-label">Languages</span>
+                </div>
+                <div class="mini-stat-divider"></div>
+                <div class="mini-stat">
+                    <span class="mini-stat-number" data-count="50">0</span>
+                    <span class="mini-stat-plus">K+</span>
+                    <span class="mini-stat-label">Users Served</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-window">
+                <div class="code-window-header">
+                    <div class="code-dots">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <span class="code-filename">sriram.py</span>
+                </div>
+                <div class="code-body">
+                    <pre><code id="codeAnimation"></code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- ===================== ABOUT SECTION ===================== -->
+    <section class="section about-section" id="about">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">&lt;about&gt;</span>
+                <h2 class="section-title">Who Am I</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-card about-main">
+                    <div class="about-avatar-wrapper">
+                        <div class="avatar-ring"></div>
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="avatar-status"></div>
+                    </div>
+                    <div class="about-info">
+                        <h3 class="about-name">Sriram</h3>
+                        <span class="about-tagline">Full-Stack Developer & AI Architect</span>
+                        <p class="about-bio">
+                            I'm a <strong>self-taught developer</strong> who turned curiosity into mastery —
+                            building <strong>500+ Discord bots</strong>, full-stack web apps, and AI-powered
+                            systems across multiple programming languages. I don't just write code — I
+                            architect intelligent systems that serve thousands of users worldwide.
+                        </p>
+                        <p class="about-bio">
+                            My biggest mission? Building a <strong>Jarvis-like AI PC Assistant</strong> —
+                            inspired by Iron Man — a personal AI companion that anyone can use.
+                            From voice-controlled commands to smart automation, this project brings
+                            sci-fi to reality. <strong>🚀 Coming Soon.</strong>
+                        </p>
+                        <div class="about-tags">
+                            <span class="tag"><i class="fas fa-robot"></i> AI Architect</span>
+                            <span class="tag"><i class="fas fa-microphone-alt"></i> Jarvis Builder</span>
+                            <span class="tag"><i class="fas fa-code"></i> Full-Stack</span>
+                            <span class="tag"><i class="fas fa-bolt"></i> Self-Taught</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-cards-grid">
+                    <div class="about-card about-mini" data-tilt>
+                        <div class="about-mini-icon">
+                            <i class="fas fa-microphone-alt"></i>
+                        </div>
+                        <h4>🤖 AI PC Assistant</h4>
+                        <p>Building a Jarvis-like AI companion — voice-controlled, smart automation, for everyone.
+                            Coming Soon!</p>
+                    </div>
+                    <div class="about-card about-mini" data-tilt>
+                        <div class="about-mini-icon">
+                            <i class="fab fa-discord"></i>
+                        </div>
+                        <h4>Discord Expert</h4>
+                        <p>500+ bots built with Discord.js v14, discord.py, and Lavalink for premium experiences</p>
+                    </div>
+                    <div class="about-card about-mini" data-tilt>
+                        <div class="about-mini-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4>Multi-Language Dev</h4>
+                        <p>Python, JavaScript, Node.js, HTML/CSS, React, C++ — fluent across the stack</p>
+                    </div>
+                    <div class="about-card about-mini" data-tilt>
+                        <div class="about-mini-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>AI & Automation</h4>
+                        <p>Smart autoplay, voice integration, AI-powered responses, and intelligent systems</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SKILLS SECTION ===================== -->
+    <section class="section skills-section" id="skills">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">&lt;skills&gt;</span>
+                <h2 class="section-title">Tech Arsenal</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="skills-grid">
+                <!-- Python -->
+                <div class="skill-card" data-skill="python" data-tilt>
+                    <div class="skill-icon-wrapper">
+                        <svg class="skill-icon" viewBox="0 0 128 128">
+                            <linearGradient id="python-a" gradientUnits="userSpaceOnUse" x1="70.252" y1="1237.476"
+                                x2="170.659" y2="1151.089" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)">
+                                <stop offset="0" stop-color="#5A9FD4" />
+                                <stop offset="1" stop-color="#306998" />
+                            </linearGradient>
+                            <linearGradient id="python-b" gradientUnits="userSpaceOnUse" x1="209.474" y1="1098.811"
+                                x2="173.318" y2="1149.537" gradientTransform="matrix(.563 0 0 -.568 -29.215 707.817)">
+                                <stop offset="0" stop-color="#FFD43B" />
+                                <stop offset="1" stop-color="#FFE873" />
+                            </linearGradient>
+                            <path fill="url(#python-a)"
+                                d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z" />
+                            <path fill="url(#python-b)"
+                                d="M91.682 28.547v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521h-9.268zM77.809 87.927c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z" />
+                        </svg>
+                    </div>
+                    <h3 class="skill-name">Python</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="95"></div>
+                    </div>
+                    <span class="skill-level">Expert</span>
+                </div>
+                <!-- JavaScript -->
+                <div class="skill-card" data-skill="javascript" data-tilt>
+                    <div class="skill-icon-wrapper">
+                        <i class="fab fa-js-square" style="color: #F7DF1E; font-size: 3rem;"></i>
+                    </div>
+                    <h3 class="skill-name">JavaScript</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="92"></div>
+                    </div>
+                    <span class="skill-level">Expert</span>
+                </div>
+                <!-- Node.js -->
+                <div class="skill-card" data-skill="nodejs" data-tilt>
+                    <div class="skill-icon-wrapper">
+                        <i class="fab fa-node-js" style="color: #68A063; font-size: 3rem;"></i>
+                    </div>
+                    <h3 class="skill-name">Node.js</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="90"></div>
+                    </div>
+                    <span class="skill-level">Expert</span>
+                </div>
+                <!-- React -->
+                <div class="skill-card" data-skill="react" data-tilt>
+                    <div class="skill-icon-wrapper">
+                        <i class="fab fa-react" style="color: #61DAFB; font-size: 3rem;"></i>
+                    </div>
+                    <h3 class="skill-name">React</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="85"></div>
+                    </div>
+                    <span class="skill-level">Advanced</span>
+                </div>
+                <!-- Discord.js -->
+                <div class="skill-card" data-skill="discordjs" data-tilt>
+                    <div class="skill-icon-wrapper">
+                        <i class="fab fa-discord" style="color: #5865F2; font-size: 3rem;"></i>
+                    </div>
+                    <h3 class="skill-name">Discord.js</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="98"></div>
+                    </div>
+                    <span class="skill-level">Master</span>
+                </div>
+                <!-- HTML/CSS -->
+                <div class="skill-card" data-skill="html" data-tilt>
+                    <div class="skill-icon-wrapper">
+                        <i class="fab fa-html5" style="color: #E34F26; font-size: 3rem;"></i>
+                    </div>
+                    <h3 class="skill-name">HTML/CSS</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="90"></div>
+                    </div>
+                    <span class="skill-level">Expert</span>
+                </div>
+                <!-- Compound V2 -->
+                <div class="skill-card" data-skill="compoundv2" data-tilt>
+                    <div class="skill-icon-wrapper">
+                        <i class="fas fa-layer-group" style="color: #00D4FF; font-size: 3rem;"></i>
+                    </div>
+                    <h3 class="skill-name">Compound V2</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="88"></div>
+                    </div>
+                    <span class="skill-level">Advanced</span>
+                </div>
+                <!-- Lavalink -->
+                <div class="skill-card" data-skill="lavalink" data-tilt>
+                    <div class="skill-icon-wrapper">
+                        <i class="fas fa-music" style="color: #D770AD; font-size: 3rem;"></i>
+                    </div>
+                    <h3 class="skill-name">Lavalink</h3>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="93"></div>
+                    </div>
+                    <span class="skill-level">Expert</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PROJECTS SECTION ===================== -->
+    <section class="section projects-section" id="projects">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">&lt;projects&gt;</span>
+                <h2 class="section-title">Featured Creations</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="projects-grid">
+                <!-- Project 1: Music Bot -->
+                <div class="project-card" data-project="music-bot">
+                    <div class="project-glow"></div>
+                    <div class="project-header">
+                        <div class="project-icon">
+                            <i class="fas fa-headphones-alt"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" class="project-link-icon" title="Live"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Premium Music Bot</h3>
+                    <p class="project-desc">
+                        Advanced music bot with Lavalink integration, AI-powered autoplay, Spotify/YouTube support,
+                        premium audio filters (IEM optimized), and the stunning Compound V2 Now Playing UI.
+                    </p>
+                    <div class="project-tech">
+                        <span>Node.js</span><span>Discord.js v14</span><span>Lavalink</span>
+                        <span>Spotify API</span><span>Compound V2</span>
+                    </div>
+                    <div class="project-features">
+                        <span><i class="fas fa-check"></i> AI Autoplay</span>
+                        <span><i class="fas fa-check"></i> 8K Audio</span>
+                        <span><i class="fas fa-check"></i> Queue System</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Moderation Bot -->
+                <div class="project-card" data-project="mod-bot">
+                    <div class="project-glow"></div>
+                    <div class="project-header">
+                        <div class="project-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" class="project-link-icon" title="Live"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Advanced Moderation System</h3>
+                    <p class="project-desc">
+                        Enterprise-grade moderation bot with comprehensive logging, auto-mod, warn system,
+                        temporary bans, and real-time event tracking with detailed embed reports.
+                    </p>
+                    <div class="project-tech">
+                        <span>Node.js</span><span>Discord.js v14</span><span>MongoDB</span>
+                        <span>Redis</span>
+                    </div>
+                    <div class="project-features">
+                        <span><i class="fas fa-check"></i> Auto-Mod</span>
+                        <span><i class="fas fa-check"></i> Logging</span>
+                        <span><i class="fas fa-check"></i> Dashboard</span>
+                    </div>
+                </div>
+
+                <!-- Project 3: Welcome System -->
+                <div class="project-card" data-project="welcome">
+                    <div class="project-glow"></div>
+                    <div class="project-header">
+                        <div class="project-icon">
+                            <i class="fas fa-hand-sparkles"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Welcome & Greetings System</h3>
+                    <p class="project-desc">
+                        Dynamic welcome cards with member avatars, custom backgrounds, good morning/night
+                        automated greetings, and beautifully generated welcome images.
+                    </p>
+                    <div class="project-tech">
+                        <span>Python</span><span>discord.py</span><span>Pillow</span>
+                        <span>Canvas</span>
+                    </div>
+                    <div class="project-features">
+                        <span><i class="fas fa-check"></i> Custom Cards</span>
+                        <span><i class="fas fa-check"></i> Auto Greet</span>
+                        <span><i class="fas fa-check"></i> DM Support</span>
+                    </div>
+                </div>
+
+                <!-- Project 4: Voice Assistant Bot -->
+                <div class="project-card" data-project="voice">
+                    <div class="project-glow"></div>
+                    <div class="project-header">
+                        <div class="project-icon">
+                            <i class="fas fa-microphone-alt"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">AI Voice Assistant</h3>
+                    <p class="project-desc">
+                        Voice-enabled AI assistant with live chat, speech recognition, PWA support for
+                        mobile, and real-time voice interaction capabilities.
+                    </p>
+                    <div class="project-tech">
+                        <span>JavaScript</span><span>Web Speech API</span><span>PWA</span>
+                        <span>WebRTC</span>
+                    </div>
+                    <div class="project-features">
+                        <span><i class="fas fa-check"></i> Voice Input</span>
+                        <span><i class="fas fa-check"></i> PWA</span>
+                        <span><i class="fas fa-check"></i> Mobile Ready</span>
+                    </div>
+                </div>
+
+                <!-- Project 5: Utility Bot -->
+                <div class="project-card" data-project="utility">
+                    <div class="project-glow"></div>
+                    <div class="project-header">
+                        <div class="project-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Multi-Purpose Utility Bot</h3>
+                    <p class="project-desc">
+                        All-in-one utility bot with server management, ticket system, giveaways,
+                        reaction roles, and customizable command prefix system.
+                    </p>
+                    <div class="project-tech">
+                        <span>Python</span><span>discord.py</span><span>SQLite</span>
+                        <span>REST APIs</span>
+                    </div>
+                    <div class="project-features">
+                        <span><i class="fas fa-check"></i> Tickets</span>
+                        <span><i class="fas fa-check"></i> Giveaways</span>
+                        <span><i class="fas fa-check"></i> Role System</span>
+                    </div>
+                </div>
+
+                <!-- Project 6: Camera App -->
+                <div class="project-card" data-project="camera">
+                    <div class="project-glow"></div>
+                    <div class="project-header">
+                        <div class="project-icon">
+                            <i class="fas fa-camera-retro"></i>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link-icon" title="GitHub"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">AI Camera Web App</h3>
+                    <p class="project-desc">
+                        Privacy-aware camera application with AI caption generation,
+                        Discord webhook integration, and consent-first photo capture system.
+                    </p>
+                    <div class="project-tech">
+                        <span>JavaScript</span><span>AI APIs</span><span>WebRTC</span>
+                        <span>Discord Webhooks</span>
+                    </div>
+                    <div class="project-features">
+                        <span><i class="fas fa-check"></i> AI Captions</span>
+                        <span><i class="fas fa-check"></i> Privacy First</span>
+                        <span><i class="fas fa-check"></i> Webhooks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== STATS SECTION ===================== -->
+    <section class="section stats-section" id="stats">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">&lt;stats&gt;</span>
+                <h2 class="section-title">By The Numbers</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card" data-tilt>
+                    <div class="stat-icon"><i class="fas fa-robot"></i></div>
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-plus">+</div>
+                    <div class="stat-label">Discord Bots Built</div>
+                    <div class="stat-bar"></div>
+                </div>
+                <div class="stat-card" data-tilt>
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number" data-count="50000">0</div>
+                    <div class="stat-plus">+</div>
+                    <div class="stat-label">Users Served</div>
+                    <div class="stat-bar"></div>
+                </div>
+                <div class="stat-card" data-tilt>
+                    <div class="stat-icon"><i class="fas fa-server"></i></div>
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-plus">+</div>
+                    <div class="stat-label">Servers Powered</div>
+                    <div class="stat-bar"></div>
+                </div>
+                <div class="stat-card" data-tilt>
+                    <div class="stat-icon"><i class="fas fa-code-branch"></i></div>
+                    <div class="stat-number" data-count="5000">0</div>
+                    <div class="stat-plus">+</div>
+                    <div class="stat-label">Commits Made</div>
+                    <div class="stat-bar"></div>
+                </div>
+                <div class="stat-card" data-tilt>
+                    <div class="stat-icon"><i class="fas fa-music"></i></div>
+                    <div class="stat-number" data-count="100000">0</div>
+                    <div class="stat-plus">+</div>
+                    <div class="stat-label">Songs Played</div>
+                    <div class="stat-bar"></div>
+                </div>
+                <div class="stat-card" data-tilt>
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-number" data-count="3">0</div>
+                    <div class="stat-plus">+</div>
+                    <div class="stat-label">Years Coding</div>
+                    <div class="stat-bar"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TIMELINE SECTION ===================== -->
+    <section class="section timeline-section" id="timeline">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">&lt;journey&gt;</span>
+                <h2 class="section-title">My Journey</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2023</span>
+                        <h3>The Beginning</h3>
+                        <p>Started learning Python and fell in love with programming. Built my first Discord bot — a
+                            simple ping-pong bot that sparked everything.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2024</span>
+                        <h3>Rapid Growth</h3>
+                        <p>Mastered JavaScript and Node.js. Started building premium music bots with Lavalink,
+                            moderation systems, and exploring Discord.js v14.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2025</span>
+                        <h3>Innovation Era</h3>
+                        <p>Developed the Compound V2 UI system, integrated AI into bots, created premium audio
+                            experiences, and hit 500+ bots milestone.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">2026</span>
+                        <h3>AI PC Assistant & Beyond</h3>
+                        <p>Building a Jarvis-like AI PC Assistant for everyone — voice-controlled, smart automation,
+                            bringing sci-fi to reality. 🚀 Coming Soon.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONNECT / SOCIAL SECTION ===================== -->
+    <section class="section connect-section" id="connect">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">&lt;connect&gt;</span>
+                <h2 class="section-title">Let's Connect</h2>
+                <div class="section-line"></div>
+            </div>
+            <p class="connect-subtitle">Find me across the internet. Click any platform to see my profile!</p>
+            <div class="social-grid">
+                <!-- Discord -->
+                <div class="social-card" data-platform="discord" onclick="openSocialPopup('discord')">
+                    <div class="social-card-bg"></div>
+                    <div class="social-icon-wrapper">
+                        <i class="fab fa-discord"></i>
+                    </div>
+                    <h3>Discord</h3>
+                    <p class="social-handle">@sriram</p>
+                    <span class="social-click-hint"><i class="fas fa-external-link-alt"></i> Click to view</span>
+                </div>
+                <!-- GitHub -->
+                <div class="social-card" data-platform="github" onclick="openSocialPopup('github')">
+                    <div class="social-card-bg"></div>
+                    <div class="social-icon-wrapper">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <h3>GitHub</h3>
+                    <p class="social-handle">@sriramkfree</p>
+                    <span class="social-click-hint"><i class="fas fa-external-link-alt"></i> Click to view</span>
+                </div>
+                <!-- YouTube -->
+                <div class="social-card" data-platform="youtube" onclick="openSocialPopup('youtube')">
+                    <div class="social-card-bg"></div>
+                    <div class="social-icon-wrapper">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h3>YouTube</h3>
+                    <p class="social-handle">@sriramdark_1242</p>
+                    <span class="social-click-hint"><i class="fas fa-external-link-alt"></i> Click to view</span>
+                </div>
+                <!-- Instagram -->
+                <div class="social-card" data-platform="instagram" onclick="openSocialPopup('instagram')">
+                    <div class="social-card-bg"></div>
+                    <div class="social-icon-wrapper">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p class="social-handle">@sriram</p>
+                    <span class="social-click-hint"><i class="fas fa-external-link-alt"></i> Click to view</span>
+                </div>
+                <!-- Spotify -->
+                <div class="social-card" data-platform="spotify" onclick="openSocialPopup('spotify')">
+                    <div class="social-card-bg"></div>
+                    <div class="social-icon-wrapper">
+                        <i class="fab fa-spotify"></i>
+                    </div>
+                    <h3>Spotify</h3>
+                    <p class="social-handle">Sriram</p>
+                    <span class="social-click-hint"><i class="fas fa-external-link-alt"></i> Click to view</span>
+                </div>
+                <!-- Twitter/X -->
+                <div class="social-card" data-platform="twitter" onclick="openSocialPopup('twitter')">
+                    <div class="social-card-bg"></div>
+                    <div class="social-icon-wrapper">
+                        <i class="fab fa-x-twitter"></i>
+                    </div>
+                    <h3>Twitter / X</h3>
+                    <p class="social-handle">@sriram</p>
+                    <span class="social-click-hint"><i class="fas fa-external-link-alt"></i> Click to view</span>
+                </div>
+            </div>
+
+            <!-- Discord ID Card -->
+            <div class="discord-card">
+                <div class="discord-card-banner" style="background: url('pfps-itF9IK.gif') center/cover no-repeat;">
+                </div>
+                <div class="discord-card-body">
+                    <div class="discord-avatar">
+                        <div class="discord-avatar-img">
+                            <img src="1a35d4a883b47301c0c1b46ec1075b3c.jpg" alt="Sriram"
+                                style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
+                        </div>
+                        <div class="discord-status-dot online"></div>
+                    </div>
+                    <div class="discord-info">
+                        <h3 class="discord-username">Sriram</h3>
+                        <span class="discord-tag">#developer</span>
+                        <div class="discord-badges">
+                            <span class="discord-badge" title="Active Developer"><i class="fas fa-code"></i></span>
+                            <span class="discord-badge" title="Bot Developer"><i class="fas fa-robot"></i></span>
+                            <span class="discord-badge" title="Early Supporter"><i class="fas fa-gem"></i></span>
+                        </div>
+                        <div class="discord-about">
+                            <h4>ABOUT ME</h4>
+                            <p>🤖 500+ Discord Bots Built<br>💻 Full-Stack Developer<br>🧠 Building a Jarvis-like AI
+                                Assistant<br>🎵 Music Bot Specialist<br>🚀 AI PC Assistant — Coming Soon</p>
+                        </div>
+                        <div class="discord-roles">
+                            <h4>ROLES</h4>
+                            <div class="roles-list">
+                                <span class="role" style="--role-color: #5865F2;">Developer</span>
+                                <span class="role" style="--role-color: #57F287;">Bot Creator</span>
+                                <span class="role" style="--role-color: #FEE75C;">AI Builder</span>
+                                <span class="role" style="--role-color: #EB459E;">Music Pro</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-bracket">&lt;</span>
+                <span class="logo-text">Sriram</span>
+                <span class="logo-bracket">/&gt;</span>
+            </div>
+            <p class="footer-text">Crafted with <i class="fas fa-heart" style="color: #EB459E;"></i> and lots of <i
+                    class="fas fa-coffee" style="color: #D2691E;"></i></p>
+            <div class="footer-socials">
+                <a href="#" class="footer-social" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                <a href="#" class="footer-social" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" class="footer-social" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="footer-social" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="footer-social" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
+            </div>
+            <p class="footer-copyright">&copy; 2026 Sriram. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===================== SOCIAL POPUP MODAL ===================== -->
+    <div class="social-modal-overlay" id="socialModal">
+        <button class="modal-close" id="modalClose" aria-label="Close modal">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="social-modal" id="socialModalContent">
+            <!-- Dynamic content injected by JS -->
+            <div class="modal-dynamic-content" id="modalDynamic"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
